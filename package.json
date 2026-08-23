@@ -1,0 +1,11 @@
+{
+  "name": "visual-timer",
+  "version": "1.0.0",
+  "private": true,
+  "description": "A visual timer for kids: clock, count down and count up on a ring of 60 dots.",
+  "type": "module",
+  "scripts": {
+    "start": "node tools/serve.mjs 8080",
+    "icons": "node tools/gen-icons.mjs"
+  }
+}

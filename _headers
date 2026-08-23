@@ -1,0 +1,9 @@
+# Security headers for Netlify and Cloudflare Pages, which read this file
+# automatically. The page's own Content-Security-Policy travels with it as a
+# meta tag in index.html, so it applies on every host including these.
+
+/*
+  X-Content-Type-Options: nosniff
+  X-Frame-Options: DENY
+  Referrer-Policy: no-referrer
+  Permissions-Policy: camera=(), microphone=(), geolocation=()

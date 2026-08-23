@@ -1,0 +1,97 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, user-scalable=no">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self'; img-src 'self' data:; connect-src 'self'; object-src 'none'; base-uri 'none'; form-action 'none'">
+<title>Visual Timer</title>
+<meta name="description" content="A visual timer for kids: clock, countdown and count-up with a ring of 60 dots.">
+<meta name="theme-color" content="#0f1626">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="icons/icon-192.png" sizes="192x192" type="image/png">
+<link rel="apple-touch-icon" href="icons/icon-180.png">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<div class="app" id="app" data-mode="clock">
+
+  <header class="tabs" role="tablist" aria-label="Timer mode">
+    <button class="tab" role="tab" data-mode="clock" aria-selected="true">
+      <span class="tab-icon" aria-hidden="true">🕐</span><span class="tab-text">Clock</span>
+    </button>
+    <button class="tab" role="tab" data-mode="countdown" aria-selected="false">
+      <span class="tab-icon" aria-hidden="true">⏳</span><span class="tab-text">Count down</span>
+    </button>
+    <button class="tab" role="tab" data-mode="stopwatch" aria-selected="false">
+      <span class="tab-icon" aria-hidden="true">⏱️</span><span class="tab-text">Count up</span>
+    </button>
+  </header>
+
+  <main class="stage">
+    <div class="dial" id="dial">
+      <svg class="ring" id="ring" viewBox="0 0 400 400" aria-hidden="true">
+        <g id="dots"></g>
+      </svg>
+      <div class="readout">
+        <div class="time" id="time">--:--</div>
+        <div class="sub" id="sub"></div>
+      </div>
+    </div>
+  </main>
+
+  <section class="controls">
+
+    <div class="panel" data-for="clock">
+      <div class="chips" id="clockChips">
+        <button class="chip" data-hourfmt="12">12 hour</button>
+        <button class="chip" data-hourfmt="24">24 hour</button>
+      </div>
+      <p class="hint">A dot lights up for every second of the minute.</p>
+    </div>
+
+    <div class="panel" data-for="countdown">
+      <div class="chips" id="presets">
+        <button class="chip" data-secs="30">30s</button>
+        <button class="chip" data-secs="60">1m</button>
+        <button class="chip" data-secs="120">2m</button>
+        <button class="chip" data-secs="300">5m</button>
+        <button class="chip" data-secs="600">10m</button>
+        <button class="chip" data-secs="900">15m</button>
+        <button class="chip" data-secs="1200">20m</button>
+        <button class="chip" data-secs="1800">30m</button>
+        <button class="chip" data-secs="3600">60m</button>
+      </div>
+      <div class="row">
+        <button class="btn round" id="minusBtn" aria-label="One minute less">−</button>
+        <button class="btn primary" id="cdStart">Start</button>
+        <button class="btn round" id="plusBtn" aria-label="One minute more">+</button>
+        <button class="btn ghost" id="cdReset">Reset</button>
+      </div>
+      <p class="hint">Drag around the ring to set the time.</p>
+    </div>
+
+    <div class="panel" data-for="stopwatch">
+      <div class="row">
+        <button class="btn primary" id="swStart">Start</button>
+        <button class="btn ghost" id="swReset">Reset</button>
+      </div>
+      <p class="hint">The ring fills up once every minute.</p>
+    </div>
+
+  </section>
+
+  <footer class="utility">
+    <button class="icon-btn" id="soundBtn" aria-pressed="true" title="Sound">🔔</button>
+    <button class="icon-btn" id="themeBtn" title="Day / night">🌙</button>
+    <button class="icon-btn" id="scaleBtn" title="Ring scale">◔</button>
+    <button class="icon-btn" id="fsBtn" title="Full screen">⛶</button>
+    <button class="icon-btn install" id="installBtn" hidden title="Install app">⤓ Install</button>
+  </footer>
+
+  <p class="live" id="live" aria-live="polite"></p>
+</div>
+<script src="app.js"></script>
+</body>
+</html>

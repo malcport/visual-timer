@@ -1,0 +1,10 @@
+node_modules/
+
+# OS junk
+.DS_Store
+Thumbs.db
+desktop.ini
+
+# local env / credentials — never commit these
+.env
+.env.*
